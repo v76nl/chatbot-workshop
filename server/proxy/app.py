@@ -151,12 +151,13 @@ def parse_max_tokens(body: dict[str, Any]) -> int:
 def build_ollama_payload(body: dict[str, Any], stream: bool) -> dict[str, Any]:
     messages = sanitize_messages(body.get("messages"))
     temperature = clamp_float(body.get("temperature"), 0.7, 0.0, 2.0, "temperature")
-    top_p = clamp_float(body.get("top_p"), 0.95, 0.01, 1.0, "top_p")
+    top_p = clamp_float(body.get("top_p"), 1.0, 0.01, 1.0, "top_p")
     max_tokens = parse_max_tokens(body)
 
     options: dict[str, Any] = {
         "temperature": temperature,
         "top_p": top_p,
+        "top_k": 0,
         "num_ctx": NUM_CTX,
         "num_predict": max_tokens,
     }
