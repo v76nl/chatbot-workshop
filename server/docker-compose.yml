@@ -1,0 +1,65 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: handson_ollama
+    restart: unless-stopped
+    networks:
+      - handson_net
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+      - OLLAMA_KEEP_ALIVE=90m
+      - OLLAMA_NUM_PARALLEL=8
+      - OLLAMA_MAX_QUEUE=512
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_KV_CACHE_TYPE=q8_0
+      - OLLAMA_CONTEXT_LENGTH=4096
+    volumes:
+      - ./ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
+
+  proxy:
+    build: ./proxy
+    container_name: handson_proxy
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    networks:
+      - handson_net
+    ports:
+      - "127.0.0.1:18100:8000"
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - FIXED_MODEL=gemma4:e4b
+      - NUM_CTX=4096
+      - MAX_CONCURRENT=10
+      - MAX_WAITING=40
+      - MAX_TOKENS_CAP=1024
+      - DEFAULT_MAX_TOKENS=512
+      - MAX_BODY_BYTES=32768
+      - MAX_MESSAGES=30
+      - MAX_CONTENT_CHARS=6000
+      - PER_IP_RPM=60
+      - GLOBAL_RPM=240
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: handson_cloudflared
+    restart: unless-stopped
+    depends_on:
+      - proxy
+    networks:
+      - handson_net
+    command: tunnel --no-autoupdate --url http://proxy:8000
+
+networks:
+  handson_net:
+    driver: bridge

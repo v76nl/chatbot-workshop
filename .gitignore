@@ -1,0 +1,6 @@
+server/.env
+server/ollama_data/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
