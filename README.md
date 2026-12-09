@@ -64,4 +64,5 @@ docker exec handson_ollama ollama pull gemma4:e4b
 
 1. `gdgoc_gemma4_chatbot.ipynb` を Google Drive にアップロードして Google Colab で開く
 2. 当日 `./start.sh` で発行された `Base URL` と `API Key` を Step 1 セルへ反映して保存する
+   - Quick Tunnel は SSE が公式サポート外のため、`curl -N` でトンネル経由のストリーミングを事前確認し、逐次表示されない・途中で切れる場合は `USE_STREAM = False` にしてから配布する
 3. 閲覧権限リンクを参加者に共有し、参加者は「ドライブにコピーを保存」して実行する
