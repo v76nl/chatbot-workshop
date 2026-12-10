@@ -23,7 +23,8 @@ Google Colab と Gemma 4 (E4B) を使って、性格・カスタムプロンプ�
 
 ```text
 chatbot-workshop
-├── gdgoc_gemma4_chatbot.ipynb    - ハンズオン配布用の Google Colab ノートブック
+├── gdgoc_gemma4_chatbot.ipynb    - ハンズオン配布用の Google Colab ノートブック (穴埋め形式)
+├── answers.md                    - ノートブックの穴埋めの答え
 ├── .gitignore
 ├── README.md
 └── server/                       - GPU サーバー側の一時公開スタック
