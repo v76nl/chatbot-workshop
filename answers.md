@@ -65,5 +65,6 @@ reply = reply + delta  # 穴6
 
 - **穴4**: 自由。名前がプルダウンに、キャラ設定がカスタムプロンプト欄に出る
 - **穴5**: `"system"`。System Prompt は会話の一番最初に `system` の role で渡す (Step 2 と同じ)
+  - よくある間違い: `"role": system` と `"` を付け忘れると、変数 `system` を探してしまいチャット欄に `NameError: name 'system' is not defined` が出る
 - **穴6**: `delta`。AI の返事は数文字ずつ届き、`delta` に新しく届いた分が入る。`reply` につなげることで文章が伸びていく
   - よくある間違い: `reply = delta` にすると、最後に届いた数文字しか表示されない
